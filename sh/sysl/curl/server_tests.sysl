@@ -98,7 +98,7 @@ private local_client() -> &Client
     cl.connect_timeout_ms(2000).unwrap()
     cl
 
-private url_for(j: &Job, path: string) -> string = "http://127.0.0.1:" + str(j.port.load()) + path
+private url_for(j: &Job, path: string) -> string = "http://127.0.0.1:" + j.port.load().to_string() + path
 
 @test("a 200 with a body arrives whole, with its status, headers and text")
 plain_200()

@@ -29,22 +29,22 @@ private struct Reply
 // Serve one connection and go. **`@crossing` because this runs on another thread**, and what it
 // captures has to be allowed across.
 private serve_one(port: int, reply: []const u8) -> Result[unit, string]
-    val addrs = resolve_passive(port).map_err((e) -> str(e))?
-    var lis = socket(addrs[0]).map_err((e) -> str(e))?
+    val addrs = resolve_passive(port).map_err((e) -> e.to_string())?
+    var lis = socket(addrs[0]).map_err((e) -> e.to_string())?
 
-    lis.reuse_address(true).map_err((e) -> str(e))?
-    lis.bind(addrs[0]).map_err((e) -> str(e))?
-    lis.listen(1).map_err((e) -> str(e))?
+    lis.reuse_address(true).map_err((e) -> e.to_string())?
+    lis.bind(addrs[0]).map_err((e) -> e.to_string())?
+    lis.listen(1).map_err((e) -> e.to_string())?
 
-    val pair = lis.accept().map_err((e) -> str(e))?
+    val pair = lis.accept().map_err((e) -> e.to_string())?
     var conn = pair.0
 
     var scratch: [4096]u8
 
-    conn.recv(scratch[0..<4096]).map_err((e) -> str(e))?
-    conn.send_all(reply).map_err((e) -> str(e))?
-    conn.close().map_err((e) -> str(e))?
-    lis.close().map_err((e) -> str(e))?
+    conn.recv(scratch[0..<4096]).map_err((e) -> e.to_string())?
+    conn.send_all(reply).map_err((e) -> e.to_string())?
+    conn.close().map_err((e) -> e.to_string())?
+    lis.close().map_err((e) -> e.to_string())?
     Ok(())
 
 @test("an Error carries the code as well as the message")

@@ -4,6 +4,7 @@ module sh.sysl.curl
 
 import sh.sysl.curl.c
 import sysl.buf.{Buf, buf}
+import sysl.raw.ptr_cast
 import sysl.text.{cstring, to_lower, Search}
 
 /** One response header, as it arrived. The name keeps its original spelling; `Response.header` is
