@@ -168,8 +168,8 @@ binary_body()
 
     // A binding that measured the body with `strlen` answers 1 here.
     assert_eq(r.body.len(), 5)
-    assert_eq(r.body.at(1), 0)
-    assert_eq(r.body.at(4), 3)
+    assert_eq(r.body[1], 0)
+    assert_eq(r.body[4], 3)
 
     pair.1.join()
 

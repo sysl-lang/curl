@@ -12,7 +12,7 @@
 
 package {
   name    = "curl"
-  version = "0.1.3"
+  version = "0.1.4"
 
   // **0.6.0 is a floor rather than a preference**: the raw forms are imported from `sysl.raw` and
   // values spell `.to_string()`. Every callback here is registered by passing
@@ -20,7 +20,7 @@ package {
   // legal variadic argument in that release; before it the signature had to be erased through a
   // `ptr_cast` to `*u8`, which nothing checked. The suite's canned server also sleeps rather than
   // spinning, and `sysl.posix.time.sleep` arrived in the same release.
-  sysl = "0.6.0"
+  sysl = "0.9.0"
 }
 
 // **`heap`, because a handle is a `&Client`.** libcurl hands a callback the pointer it was given in

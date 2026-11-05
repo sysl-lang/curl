@@ -6,7 +6,7 @@ of everything else.
 
 ```
 dependencies {
-  curl { git = "github.com/sysl-lang/curl", version = "0.1.0" }
+  curl { git = "github.com/sysl-lang/curl", version = "0.1.4" }
 }
 ```
 
