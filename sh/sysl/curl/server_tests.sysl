@@ -32,7 +32,7 @@ private struct Job
     // collision -- this suite lost time to a listener another project had orphaned six days
     // earlier, which surfaced as libcurl answering `CURLE_UNSUPPORTED_PROTOCOL`.
     port: Atomic[int]
-    reply: *u8
+    reply: *const u8
     len: usize
     ready: Atomic[int]
 

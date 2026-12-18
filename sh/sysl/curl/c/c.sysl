@@ -76,7 +76,7 @@ extern "curl_easy_getinfo" getinfo(h: *Easy, info: i32, ...) -> i32
 // longer a pointer to it. `Headers` in `easy.sysl` is what keeps the head so that cannot happen.
 
 @needs(os)
-extern "curl_slist_append" slist_append(l: *Slist, s: *u8) -> *Slist
+extern "curl_slist_append" slist_append(l: *Slist, s: *const u8) -> *Slist
 
 extern "curl_slist_free_all" slist_free_all(l: *Slist)
 
@@ -86,10 +86,10 @@ extern "curl_slist_free_all" slist_free_all(l: *Slist)
 // platform's `free`, because libcurl may have been built against a different allocator.
 
 @needs(os)
-extern "curl_easy_escape" easy_escape(h: *Easy, s: *u8, len: i32) -> *u8
+extern "curl_easy_escape" easy_escape(h: *Easy, s: *const u8, len: i32) -> *u8
 
 @needs(os)
-extern "curl_easy_unescape" easy_unescape(h: *Easy, s: *u8, len: i32, out: *i32) -> *u8
+extern "curl_easy_unescape" easy_unescape(h: *Easy, s: *const u8, len: i32, out: *i32) -> *u8
 
 extern "curl_free" free(p: *u8)
 
