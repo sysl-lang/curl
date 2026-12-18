@@ -14,7 +14,8 @@ package {
   name    = "curl"
   version = "0.1.5"
 
-  // **0.6.0 is a floor rather than a preference**: the raw forms are imported from `sysl.raw` and
+  // **The floor is 0.21.0 for the `*const` pointers; 0.6.0 was the floor for the rest, and it was a
+  // floor rather than a preference**: the raw forms are imported from `sysl.raw` and
   // values spell `.to_string()`. Every callback here is registered by passing
   // `&on_body` straight to `curl_easy_setopt`'s ellipsis, and the address of a function became a
   // legal variadic argument in that release; before it the signature had to be erased through a
