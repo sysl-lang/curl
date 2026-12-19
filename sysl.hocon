@@ -12,16 +12,16 @@
 
 package {
   name    = "curl"
-  version = "0.1.5"
+  version = "0.1.6"
 
-  // **The floor is 0.21.0 for the `*const` pointers; 0.6.0 was the floor for the rest, and it was a
+  // **The floor is 0.22.0 for the `*const` pointers (inputs and the `const char *` strerror, which `from_cstring` takes); 0.6.0 was the floor for the rest, and it was a
   // floor rather than a preference**: the raw forms are imported from `sysl.raw` and
   // values spell `.to_string()`. Every callback here is registered by passing
   // `&on_body` straight to `curl_easy_setopt`'s ellipsis, and the address of a function became a
   // legal variadic argument in that release; before it the signature had to be erased through a
   // `ptr_cast` to `*u8`, which nothing checked. The suite's canned server also sleeps rather than
   // spinning, and `sysl.posix.time.sleep` arrived in the same release.
-  sysl = "0.21.0"
+  sysl = "0.22.0"
 }
 
 // **`heap`, because a handle is a `&Client`.** libcurl hands a callback the pointer it was given in

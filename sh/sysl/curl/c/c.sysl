@@ -61,7 +61,7 @@ extern "curl_easy_cleanup" easy_cleanup(h: *Easy)
 extern "curl_easy_perform" easy_perform(h: *Easy) -> i32
 
 extern "curl_easy_reset" easy_reset(h: *Easy)
-extern "curl_easy_strerror" easy_strerror(rc: i32) -> *u8
+extern "curl_easy_strerror" easy_strerror(rc: i32) -> *const u8
 
 // **Variadic, with the two fixed parameters C declares and no more.** See the note at the top of
 // this file -- this is the one declaration in the package where getting the shape wrong produces a
